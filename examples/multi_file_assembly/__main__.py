@@ -1,6 +1,6 @@
 """Evaluate the multi-file model when run as a Python module."""
 
-from common_geometry.backends import Build123dBackend
+from common_models.backends import Build123dBackend
 from examples.multi_file_assembly.model import model
 
 

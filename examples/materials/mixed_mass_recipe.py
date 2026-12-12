@@ -2,8 +2,8 @@
 
 import json
 
-from common_geometry import units as u
-from common_geometry.materials import Composition, CompositionAmount, MaterialDefinition
+from common_models import units as u
+from common_models.materials import Composition, CompositionAmount, MaterialDefinition
 
 boron_isotopics = Composition.from_amounts(
     basis="atom",

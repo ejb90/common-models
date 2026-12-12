@@ -1,1 +1,1 @@
-"""Test suite for common-geometry."""
+"""Test suite for common-models."""

@@ -1,7 +1,7 @@
 # Materials
 
-::: common_geometry.materials.records
+::: common_models.materials.records
 
 ## Chemical expansion
 
-::: common_geometry.materials.chemistry
+::: common_models.materials.chemistry

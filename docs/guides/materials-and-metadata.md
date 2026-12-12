@@ -1,6 +1,6 @@
 # Materials and metadata
 
-`common-geometry` separates physical properties from portable semantic annotations.
+`common-models` separates physical properties from portable semantic annotations.
 
 Explore the runnable [material recipes](../examples/material-recipes.md) for tabbed variants
 of physical data, library references, mixture bases, and compression conventions.
@@ -29,8 +29,8 @@ unspecified: it may be supplied by a reference library or consuming adapter. Nul
 interpreted as zero, and the core does not fetch or interpolate library data.
 
 ```python
-from common_geometry import Sphere, units as u
-from common_geometry.materials import MaterialDefinition, MaterialState, MechanicalProperties
+from common_models import Sphere, units as u
+from common_models.materials import MaterialDefinition, MaterialState, MechanicalProperties
 
 steel = MaterialDefinition(
     id="material:steel-s355",
@@ -77,7 +77,7 @@ conditions used by property data or an equation of state (EOS). Neither state is
 from the other, and values do not have to match.
 
 ```python
-from common_geometry.materials import MaterialDefinition, MaterialState
+from common_models.materials import MaterialDefinition, MaterialState
 
 material = MaterialDefinition(
     id="material:eos-example",
@@ -135,7 +135,7 @@ enriched element can specify its isotopic composition independently of the bulk 
 The following fractions are illustrative, not a certified material recipe:
 
 ```python
-from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
 boron_isotopics = Composition(
     basis="atom",
@@ -170,8 +170,8 @@ atom counts, percentages, or other relative proportions instead of fractions.
 ### Normalise measured ingredient amounts
 
 ```python
-from common_geometry import units as u
-from common_geometry.materials import Composition, CompositionAmount
+from common_models import units as u
+from common_models.materials import Composition, CompositionAmount
 
 weighed = Composition.from_amounts(
     basis="mass",
@@ -206,7 +206,7 @@ masses and is performed by the expansion helpers below, rather than by amount no
 ### Expand to full elemental or isotopic fractions
 
 ```python
-from common_geometry.materials import expand_elementals, expand_isotopics
+from common_models.materials import expand_elementals, expand_isotopics
 
 # Resolve either a directly authored composition or one normalized from measured amounts.
 elementals = expand_elementals(weighed, basis="mass")
@@ -275,7 +275,7 @@ abundances, mixed recipes, enriched compounds, and volume-basis expansion.
 ## Declarative modelling libraries and null values
 
 ```python
-from common_geometry.materials import MaterialDefinition, MaterialState, ModellingReference
+from common_models.materials import MaterialDefinition, MaterialState, ModellingReference
 
 solver_material = ModellingReference(
     code="project-solver",
@@ -368,8 +368,8 @@ See the complete [material assignment](../examples/material-assignment.md),
 After CAD evaluation, create an inventory from the measured leaf occurrences:
 
 ```python
-from common_geometry.backends import Build123dBackend
-from common_geometry.reporting import build_manifest
+from common_models.backends import Build123dBackend
+from common_models.reporting import build_manifest
 
 result = Build123dBackend().evaluate(body)
 manifest = build_manifest(result, materials=[steel])

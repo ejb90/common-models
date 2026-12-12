@@ -1,7 +1,7 @@
 """Import a subassembly and reuse it twice in the complete model."""
 
-from common_geometry import Assembly
-from common_geometry import units as u
+from common_models import Assembly
+from common_models import units as u
 from examples.multi_file_assembly.assemblies.ball_pair import ball_pair
 
 model = Assembly(

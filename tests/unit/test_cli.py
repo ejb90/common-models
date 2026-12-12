@@ -6,9 +6,9 @@ import sys
 
 import pytest
 
-from common_geometry import __version__
-from common_geometry.cli import main
-from common_geometry.cli.main import build_parser
+from common_models import __version__
+from common_models.cli import main
+from common_models.cli.main import build_parser
 
 _USAGE_ERROR = 2
 
@@ -34,7 +34,7 @@ def test_main_without_command(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Show help and return success for a bare invocation."""
-    monkeypatch.setattr(sys, "argv", ["common-geometry"])
+    monkeypatch.setattr(sys, "argv", ["common-models"])
     assert main() == 0
     assert "validate" in capsys.readouterr().out
 
@@ -44,7 +44,7 @@ def test_informational_flags(
     flag: str, expected: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Exit successfully after displaying help or the package version."""
-    monkeypatch.setattr(sys, "argv", ["common-geometry", flag])
+    monkeypatch.setattr(sys, "argv", ["common-models", flag])
     with pytest.raises(SystemExit) as error:
         main()
     assert error.value.code == 0
@@ -56,7 +56,7 @@ def test_staged_commands_fail_explicitly(
     command: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Never report success for workflows that have not been implemented."""
-    monkeypatch.setattr(sys, "argv", ["common-geometry", command, "model.json"])
+    monkeypatch.setattr(sys, "argv", ["common-models", command, "model.json"])
     with pytest.raises(SystemExit) as error:
         main()
     assert error.value.code == _USAGE_ERROR

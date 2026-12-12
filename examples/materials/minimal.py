@@ -2,7 +2,7 @@
 
 import json
 
-from common_geometry.materials import MaterialDefinition
+from common_models.materials import MaterialDefinition
 
 material = MaterialDefinition(id="material:unspecified", name="Unspecified material")
 

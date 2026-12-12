@@ -8,9 +8,9 @@ volume is compared with the Pappus centroid theorem.
 
 from math import pi
 
-from common_geometry import Rectangle, Revolve, Translate
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Rectangle, Revolve, Translate
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 profile = Rectangle(width=2, height=4, units=u.mm, id="profile")
 offset_profile = Translate(profile, (6, 0, 0), units=u.mm, id="profile.offset")

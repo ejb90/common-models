@@ -2,8 +2,8 @@
 
 import json
 
-from common_geometry import units as u
-from common_geometry.materials import MaterialDefinition, MaterialState, ThermalProperties
+from common_models import units as u
+from common_models.materials import MaterialDefinition, MaterialState, ThermalProperties
 
 material = MaterialDefinition(
     id="material:thermal-example",

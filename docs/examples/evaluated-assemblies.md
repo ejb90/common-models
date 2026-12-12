@@ -6,9 +6,9 @@ hierarchy and evaluate to native compounds without fusing their children.
 ```python
 """Evaluate reusable definitions, occurrences, and nested assemblies."""
 
-from common_geometry import Assembly, Box
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Assembly, Box
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 fastener = Box(length=4, width=4, height=2, units=u.mm, id="fastener")
 left = fastener.instance(id="fastener.left", position=(-10 * u.mm, 0, 0))

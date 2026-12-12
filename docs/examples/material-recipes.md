@@ -31,7 +31,7 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry.materials import MaterialDefinition
+    from common_models.materials import MaterialDefinition
 
     material = MaterialDefinition(id="material:unspecified", name="Unspecified material")
 
@@ -55,8 +55,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MaterialState
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MaterialState
 
     material = MaterialDefinition(
         id="material:reference-example",
@@ -93,8 +93,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MaterialState
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MaterialState
 
     material = MaterialDefinition(
         id="material:initial-example",
@@ -129,8 +129,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MechanicalProperties
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MechanicalProperties
 
     material = MaterialDefinition(
         id="material:mechanical-example",
@@ -164,8 +164,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MaterialState, ThermalProperties
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MaterialState, ThermalProperties
 
     material = MaterialDefinition(
         id="material:thermal-example",
@@ -199,8 +199,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition
 
     material = MaterialDefinition(
         id="material:electrical-example",
@@ -231,8 +231,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MaterialState, ModellingReference
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MaterialState, ModellingReference
 
     material = MaterialDefinition(
         id="material:library-backed",
@@ -282,8 +282,8 @@ typed groups. These types can be combined in one material, as shown in **Combine
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import (
+    from common_models import units as u
+    from common_models.materials import (
         MaterialDefinition,
         MaterialState,
         MechanicalProperties,
@@ -339,8 +339,8 @@ source. Normalisation does not infer mixture density or expand chemical identiti
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import Composition, CompositionAmount, MaterialDefinition
+    from common_models import units as u
+    from common_models.materials import Composition, CompositionAmount, MaterialDefinition
 
     material = MaterialDefinition(
         id="material:weighed-mixture",
@@ -373,7 +373,7 @@ source. Normalisation does not infer mixture density or expand chemical identiti
 
     import json
 
-    from common_geometry.materials import Composition, CompositionAmount, MaterialDefinition
+    from common_models.materials import Composition, CompositionAmount, MaterialDefinition
 
     material = MaterialDefinition(
         id="material:relative-isotope-amounts",
@@ -406,8 +406,8 @@ source. Normalisation does not infer mixture density or expand chemical identiti
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import Composition, CompositionAmount, MaterialDefinition
+    from common_models import units as u
+    from common_models.materials import Composition, CompositionAmount, MaterialDefinition
 
     boron_isotopics = Composition.from_amounts(
         basis="atom",
@@ -459,7 +459,7 @@ Mixture density is not inferred.
 
     import json
 
-    from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+    from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
     material = MaterialDefinition(
         id="material:fe-cr-example",
@@ -492,7 +492,7 @@ Mixture density is not inferred.
 
     import json
 
-    from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+    from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
     material = MaterialDefinition(
         id="material:compound-mole-example",
@@ -524,7 +524,7 @@ Mixture density is not inferred.
 
     import json
 
-    from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+    from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
     material = MaterialDefinition(
         id="material:boron-isotopics-example",
@@ -556,7 +556,7 @@ Mixture density is not inferred.
 
     import json
 
-    from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+    from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
     boron_isotopics = Composition(
         basis="atom",
@@ -602,7 +602,7 @@ Mixture density is not inferred.
 
     import json
 
-    from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+    from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
     material = MaterialDefinition(
         id="material:compound-volume-example",
@@ -644,7 +644,7 @@ is recorded. The authored recipe is preserved.
     import json
     from dataclasses import replace
 
-    from common_geometry.materials import (
+    from common_models.materials import (
         Composition,
         CompositionComponent,
         MaterialDefinition,
@@ -685,8 +685,8 @@ is recorded. The authored recipe is preserved.
     import json
     from dataclasses import replace
 
-    from common_geometry import units as u
-    from common_geometry.materials import (
+    from common_models import units as u
+    from common_models.materials import (
         Composition,
         CompositionAmount,
         MaterialDefinition,
@@ -743,7 +743,7 @@ is recorded. The authored recipe is preserved.
     import json
     from dataclasses import replace
 
-    from common_geometry.materials import (
+    from common_models.materials import (
         Composition,
         CompositionAmount,
         CompositionComponent,
@@ -800,8 +800,8 @@ is recorded. The authored recipe is preserved.
     import json
     from dataclasses import replace
 
-    from common_geometry import units as u
-    from common_geometry.materials import (
+    from common_models import units as u
+    from common_models.materials import (
         Composition,
         CompositionAmount,
         MaterialDefinition,
@@ -866,8 +866,8 @@ model-dependent zero.
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MaterialState
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MaterialState
 
     material = MaterialDefinition(
         id="material:relative-compression-example",
@@ -910,8 +910,8 @@ model-dependent zero.
 
     import json
 
-    from common_geometry import units as u
-    from common_geometry.materials import MaterialDefinition, MaterialState
+    from common_models import units as u
+    from common_models.materials import MaterialDefinition, MaterialState
 
     material = MaterialDefinition(
         id="material:density-ratio-example",

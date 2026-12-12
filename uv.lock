@@ -363,7 +363,7 @@ wheels = [
 ]
 
 [[package]]
-name = "common-geometry"
+name = "common-models"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

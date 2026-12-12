@@ -1,7 +1,7 @@
 """Add solver, boundary, region, and occurrence metadata."""
 
-from common_geometry import Assembly, Extrude, Line, Sheet
-from common_geometry import units as u
+from common_models import Assembly, Extrude, Line, Sheet
+from common_models import units as u
 
 bottom = Line(
     (0, 0),

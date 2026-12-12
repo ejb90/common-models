@@ -9,9 +9,9 @@ mixtures, isotopics, and initial/reference conditions.
 ```python
 """Define a unit-aware material and assign it to geometry by stable ID."""
 
-from common_geometry import Box
-from common_geometry import units as u
-from common_geometry.materials import (
+from common_models import Box
+from common_models import units as u
+from common_models.materials import (
     MaterialDefinition,
     MaterialState,
     MechanicalProperties,

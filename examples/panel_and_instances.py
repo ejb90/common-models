@@ -1,7 +1,7 @@
 """Small backend-free authoring example."""
 
-from common_geometry import Assembly, Extrude, Line, Sheet, Sphere
-from common_geometry import units as u
+from common_models import Assembly, Extrude, Line, Sheet, Sphere
+from common_models import units as u
 
 bottom = Line((0, 0), (40, 0), units=u.mm, id="panel.bottom")
 right = Line((40, 0), (40, 20), units=u.mm, id="panel.right")

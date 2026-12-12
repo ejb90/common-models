@@ -2,8 +2,8 @@
 
 import json
 
-from common_geometry import units as u
-from common_geometry.materials import MaterialDefinition, MaterialState, ModellingReference
+from common_models import units as u
+from common_models.materials import MaterialDefinition, MaterialState, ModellingReference
 
 material = MaterialDefinition(
     id="material:library-backed",

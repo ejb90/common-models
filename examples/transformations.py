@@ -1,8 +1,8 @@
 """Compose translations, rotations, mirrors, and uniform scales."""
 
-from common_geometry import Box, Mirror, Rotate, Scale, Translate
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box, Mirror, Rotate, Scale, Translate
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 source = Box(length=20, width=10, height=4, units=u.mm, id="source")
 moved = Translate(source, (30, 0, 5), units=u.mm, id="moved")

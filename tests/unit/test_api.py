@@ -3,10 +3,10 @@
 import pytest
 from pydantic import ValidationError
 
-from common_geometry import Assembly, Extrude, Line, Sheet, Sphere
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.model import Definition, Instance
+from common_models import Assembly, Extrude, Line, Sheet, Sphere
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
+from common_models.model import Definition, Instance
 
 
 def test_mixed_units_are_resolved_at_construction() -> None:

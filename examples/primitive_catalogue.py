@@ -1,8 +1,8 @@
 """Evaluate the principal profile and solid primitive recipes."""
 
-from common_geometry import Box, Circle, Cone, Cylinder, Ellipse, Polygon, Rectangle, Sphere, Torus
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box, Circle, Cone, Cylinder, Ellipse, Polygon, Rectangle, Sphere, Torus
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 backend = Build123dBackend()
 

@@ -16,7 +16,7 @@ uses steel. All three payload objects fit within the housing without overlapping
 ```python
 """Build a material-aware housing containing a revolved sphere, box, and explicit sphere."""
 
-from common_geometry import (
+from common_models import (
     Assembly,
     Box,
     Circle,
@@ -27,9 +27,9 @@ from common_geometry import (
     Sphere,
     Translate,
 )
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
-from common_geometry.materials import MaterialDefinition
+from common_models import units as u
+from common_models.backends import Build123dBackend
+from common_models.materials import MaterialDefinition
 
 steel = MaterialDefinition(
     id="material:steel-s355",

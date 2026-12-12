@@ -7,9 +7,9 @@ shape returned in `result.native`.
 ```python
 """Evaluate a unit-aware bracket recipe with the build123d backend."""
 
-from common_geometry import Box, Cylinder, Difference, Translate
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box, Cylinder, Difference, Translate
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 body = Box(length=40, width=24, height=8, units=u.mm, id="bracket.body")
 hole = Cylinder(radius=4 * u.mm, height=12 * u.mm, id="bracket.hole")

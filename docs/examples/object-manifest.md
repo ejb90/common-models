@@ -5,7 +5,7 @@ with a readable name, definition and occurrence IDs, full assembly path, materia
 measured volume and surface area, density, mass, and world position.
 
 ```python
-from common_geometry.reporting import build_manifest
+from common_models.reporting import build_manifest
 
 manifest = build_manifest(result, materials=[steel, acetal])
 manifest.write_csv("objects.csv")
@@ -276,11 +276,11 @@ replaces those report files.
 import argparse
 from pathlib import Path
 
-from common_geometry import Assembly, Box, Sphere
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
-from common_geometry.materials import MaterialDefinition
-from common_geometry.reporting import build_manifest
+from common_models import Assembly, Box, Sphere
+from common_models import units as u
+from common_models.backends import Build123dBackend
+from common_models.materials import MaterialDefinition
+from common_models.reporting import build_manifest
 
 steel = MaterialDefinition(
     id="steel-s355",

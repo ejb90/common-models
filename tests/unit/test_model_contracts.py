@@ -7,10 +7,10 @@ from typing import cast
 import pytest
 from pydantic import ValidationError
 
-from common_geometry import Assembly, Sphere
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.model import Definition, Instance, OccurrencePath, Transform
+from common_models import Assembly, Sphere
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
+from common_models.model import Definition, Instance, OccurrencePath, Transform
 
 
 @pytest.mark.parametrize("identifier", [""])

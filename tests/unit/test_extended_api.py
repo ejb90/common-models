@@ -2,9 +2,9 @@
 
 import pytest
 
-from common_geometry import Box, Circle, Cone, Difference, Polygon, Rotate, Scale
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
+from common_models import Box, Circle, Cone, Difference, Polygon, Rotate, Scale
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
 
 _TRIANGLE_VERTEX_COUNT = 3
 

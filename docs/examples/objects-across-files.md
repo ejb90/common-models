@@ -33,8 +33,8 @@ Define a reusable sphere in its own file.
 ```python
 """Define one reusable ball in its local coordinate system."""
 
-from common_geometry import Sphere
-from common_geometry import units as u
+from common_models import Sphere
+from common_models import units as u
 
 ball = Sphere(radius=4 * u.mm, id="part.ball")
 ```
@@ -46,8 +46,8 @@ Define the box independently of its eventual placement.
 ```python
 """Define a base independently of any assembly placement."""
 
-from common_geometry import Box
-from common_geometry import units as u
+from common_models import Box
+from common_models import units as u
 
 base = Box(length=50, width=24, height=4, units=u.mm, id="part.base")
 ```
@@ -72,8 +72,8 @@ Import those parts and make two explicitly placed occurrences of the same ball d
 ```python
 """Import parts and place two occurrences of one ball on a shared base."""
 
-from common_geometry import Assembly
-from common_geometry import units as u
+from common_models import Assembly
+from common_models import units as u
 from examples.multi_file_assembly.parts import ball, base
 
 ball_pair = Assembly(
@@ -93,8 +93,8 @@ Import the subassembly into another file and place two occurrences of it.
 ```python
 """Import a subassembly and reuse it twice in the complete model."""
 
-from common_geometry import Assembly
-from common_geometry import units as u
+from common_models import Assembly
+from common_models import units as u
 from examples.multi_file_assembly.assemblies.ball_pair import ball_pair
 
 model = Assembly(
@@ -113,7 +113,7 @@ Keep CAD evaluation and printing in the executable entry point. Importing a part
 ```python
 """Evaluate the multi-file model when run as a Python module."""
 
-from common_geometry.backends import Build123dBackend
+from common_models.backends import Build123dBackend
 from examples.multi_file_assembly.model import model
 
 

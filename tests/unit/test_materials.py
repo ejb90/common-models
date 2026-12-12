@@ -7,9 +7,9 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.materials import (
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
+from common_models.materials import (
     Composition,
     CompositionComponent,
     MaterialDefinition,

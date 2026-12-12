@@ -1,6 +1,6 @@
 # Adding CAD and meshing backends
 
-`common-geometry` separates portable recipes from native CAD and mesh objects. A backend
+`common-models` separates portable recipes from native CAD and mesh objects. A backend
 must consume immutable definitions without adding native handles to them. Native objects
 belong only in evaluation results and mesh artifacts.
 
@@ -17,11 +17,11 @@ The relevant contracts are generated in the [adapter API reference](../reference
 
 ## CAD backend contract
 
-A CAD adapter implements `common_geometry.backends.Backend`:
+A CAD adapter implements `common_models.backends.Backend`:
 
 ```python
-from common_geometry.backends import BackendCapabilities, EvaluatedResult
-from common_geometry.model import AssemblyDefinition, Definition
+from common_models.backends import BackendCapabilities, EvaluatedResult
+from common_models.model import AssemblyDefinition, Definition
 
 
 class MyCadBackend:
@@ -42,7 +42,7 @@ The protocol is structural, so inheritance from a package base class is not requ
 strict type checking, this assignment verifies conformance:
 
 ```python
-from common_geometry.backends import Backend
+from common_models.backends import Backend
 
 backend: Backend = MyCadBackend()
 ```
@@ -58,7 +58,7 @@ adapter intentionally supports an approximate mode, expose it through an explici
 configuration and report it in diagnostics and provenance.
 
 The operation strings currently produced by the public API can be inspected in
-`common_geometry.api`. The build123d adapter is the executable reference for their parameter
+`common_models.api`. The build123d adapter is the executable reference for their parameter
 shapes, but alternative backends should depend on the portable records rather than importing
 private build123d-adapter helpers.
 
@@ -68,7 +68,7 @@ Recipe dimensions are Pint quantities. Choose one documented native length unit 
 every dimensional value immediately before calling the kernel:
 
 ```python
-from common_geometry.parameters import Quantity, units
+from common_models.parameters import Quantity, units
 
 
 def native_length(value: Quantity) -> float:
@@ -163,13 +163,13 @@ Do not wrap `UnsupportedCapabilityError` as a generic kernel failure.
 
 ## Meshing backend contract
 
-A meshing adapter implements `common_geometry.meshing.Mesher` and returns a `MeshArtifact`:
+A meshing adapter implements `common_models.meshing.Mesher` and returns a `MeshArtifact`:
 
 ```python
 from pathlib import Path
 
-from common_geometry.meshing import MeshArtifact, MeshSpecification
-from common_geometry.model import AssemblyDefinition, Definition
+from common_models.meshing import MeshArtifact, MeshSpecification
+from common_models.model import AssemblyDefinition, Definition
 
 
 class MyMesher:
@@ -251,13 +251,13 @@ my-mesher = ["my-meshing-engine>=5,<6"]
 Put adapter code in an explicit module, for example:
 
 ```text
-src/common_geometry/backends/my_cad.py
-src/common_geometry/meshing/my_mesher.py
+src/common_models/backends/my_cad.py
+src/common_models/meshing/my_mesher.py
 ```
 
 An optional adapter module may import its dependency at module scope because callers opted
-into that module. Do not eagerly import it from `common_geometry.backends` or
-`common_geometry.meshing` unless the dependency is required by the core installation.
+into that module. Do not eagerly import it from `common_models.backends` or
+`common_models.meshing` unless the dependency is required by the core installation.
 Provide a clear installation error when the optional package is absent.
 
 The repository does not currently discover third-party entry points. An externally packaged

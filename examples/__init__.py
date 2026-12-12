@@ -1,1 +1,1 @@
-"""Executable examples for common-geometry."""
+"""Executable examples for common-models."""

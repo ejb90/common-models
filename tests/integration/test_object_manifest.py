@@ -10,23 +10,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from common_geometry import Assembly, Box, Circle, Difference, Scale
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend, EvaluatedResult
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.materials import (
+from common_models import Assembly, Box, Circle, Difference, Scale
+from common_models import units as u
+from common_models.backends import Build123dBackend, EvaluatedResult
+from common_models.exceptions import InvalidGeometryError
+from common_models.materials import (
     Composition,
     CompositionComponent,
     MaterialDefinition,
     MaterialState,
     ModellingReference,
 )
-from common_geometry.reporting import build_manifest
+from common_models.reporting import build_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from common_geometry.parameters.units import Quantity
+    from common_models.parameters.units import Quantity
 
 pytestmark = pytest.mark.cad
 

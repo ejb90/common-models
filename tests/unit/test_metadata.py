@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from common_geometry import Sphere
-from common_geometry import units as u
+from common_models import Sphere
+from common_models import units as u
 
 if TYPE_CHECKING:
-    from common_geometry.metadata import JsonValue
+    from common_models.metadata import JsonValue
 
 
 def test_metadata_is_copied_and_read_only() -> None:

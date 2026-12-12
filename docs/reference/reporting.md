@@ -1,3 +1,3 @@
 # Built-object manifests
 
-::: common_geometry.reporting
+::: common_models.reporting

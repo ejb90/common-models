@@ -2,15 +2,15 @@
 
 ## CAD backends
 
-::: common_geometry.backends.protocols
+::: common_models.backends.protocols
 
 The concrete build123d evaluator is documented on the
 [build123d backend](build123d.md) page.
 
 ## Meshing
 
-::: common_geometry.meshing.records
+::: common_models.meshing.records
 
 ## Visualization
 
-::: common_geometry.visualization.protocols
+::: common_models.visualization.protocols

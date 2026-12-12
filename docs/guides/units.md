@@ -4,7 +4,7 @@ All dimensional input is resolved when a recipe is constructed. Evaluation there
 not depend on a mutable ambient default.
 
 ```python
-from common_geometry import Line, Sphere, units as u
+from common_models import Line, Sphere, units as u
 
 metric = Line((0, 0), (10, 0), units=u.cm, id="metric")
 mixed = Line((0, 0), (2 * u.inch, 30 * u.mm), id="mixed")

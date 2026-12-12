@@ -8,16 +8,16 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from common_geometry import units as u
-from common_geometry.backends.protocols import EvaluatedObject, EvaluatedResult
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.materials import MaterialDefinition
-from common_geometry.reporting import ObjectManifest, build_manifest
+from common_models import units as u
+from common_models.backends.protocols import EvaluatedObject, EvaluatedResult
+from common_models.exceptions import InvalidGeometryError
+from common_models.materials import MaterialDefinition
+from common_models.reporting import ObjectManifest, build_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from common_geometry.parameters.units import Quantity
+    from common_models.parameters.units import Quantity
 
 
 @pytest.fixture
@@ -109,7 +109,7 @@ def test_dataframe_missing_dependencies(missing: str, monkeypatch: pytest.Monkey
     def fail_import(_name: str) -> None:
         raise ModuleNotFoundError(name=missing)
 
-    monkeypatch.setattr("common_geometry.reporting.import_module", fail_import)
+    monkeypatch.setattr("common_models.reporting.import_module", fail_import)
     manifest = build_manifest(EvaluatedResult(native=None, root_id="empty"))
     if missing == "pandas":
         with pytest.raises(ImportError, match="requires pandas"):

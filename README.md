@@ -1,12 +1,17 @@
-# common-geometry
+# common-models
 
-`common-geometry` is a unit-aware, reproducible geometry layer built on and extending
+Part of the Common Tools suite: `common-models` describes geometry and
+materials, `common-analysis` reads and analyses simulation results, and
+`common-qa` tracks and compares runs. These projects are independent; a
+direct analysis-to-QA integration is not yet provided.
+
+`common-models` is a unit-aware, reproducible geometry layer built on and extending
 [build123d](https://build123d.readthedocs.io/). build123d supplies exact CAD construction
-and OpenCASCADE evaluation; `common-geometry` adds a portable recipe graph, physical units,
+and OpenCASCADE evaluation; `common-models` adds a portable recipe graph, physical units,
 stable definition and occurrence identities, structured metadata, reusable assemblies,
 topology semantics, persistence, and meshing integration.
 
-**[Read the documentation](https://ejb90.github.io/common-geometry/)**
+**[Read the documentation](https://ejb90.github.io/common-models/)**
 
 It is the project skeleton described by
 [`geometry-package-implementation-brief.md`](geometry-package-implementation-brief.md).
@@ -24,7 +29,7 @@ constructors create backend-neutral definitions that can be inspected, validated
 and eventually evaluated by a build123d adapter:
 
 ```text
-common-geometry authoring API and portable model
+common-models authoring API and portable model
                     ↓
           build123d adapter and operations
                     ↓
@@ -52,8 +57,8 @@ uv run --extra docs mkdocs build --strict
 ```
 
 ```python
-from common_geometry import Box, Cylinder, Difference, Translate, units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box, Cylinder, Difference, Translate, units as u
+from common_models.backends import Build123dBackend
 
 body = Box(length=40, width=24, height=8, units=u.mm, id="body")
 hole = Cylinder(radius=4, height=12, units=u.mm, id="hole")

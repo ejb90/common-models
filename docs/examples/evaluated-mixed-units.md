@@ -6,9 +6,9 @@ the build123d adapter converts all native coordinates to millimetres.
 ```python
 """Mix compatible units and evaluate at the millimetre backend boundary."""
 
-from common_geometry import Box
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 block = Box(
     length=2 * u.inch,

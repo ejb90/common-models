@@ -10,7 +10,7 @@ therefore derived while traversing from a root assembly rather than stored on th
 definition.
 
 ```python
-from common_geometry import Assembly, Box, units as u
+from common_models import Assembly, Box, units as u
 
 pump = Box(length=10, width=10, height=10, units=u.mm, id="pump-definition")
 pump_1 = pump.instance(id="pump-record", tag="pump-1", position=(5 * u.mm, 0, 0))

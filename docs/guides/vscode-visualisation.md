@@ -1,6 +1,6 @@
 # Set up VS Code for visualisation
 
-Use the **OCP CAD Viewer** extension to inspect evaluated `common-geometry` models inside
+Use the **OCP CAD Viewer** extension to inspect evaluated `common-models` models inside
 VS Code. The integration has two parts: the editor extension displays the model, while the
 optional `ocp_vscode` Python package sends evaluated OpenCASCADE objects to it.
 
@@ -53,8 +53,8 @@ Evaluate the recipe first, then pass the backend's native result to `show`:
 ```python
 from ocp_vscode import show
 
-from common_geometry import Box, units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box, units as u
+from common_models.backends import Build123dBackend
 
 model = Box(length=40, width=20, height=10, units=u.mm, id="box")
 result = Build123dBackend().evaluate(model)

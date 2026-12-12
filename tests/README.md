@@ -10,7 +10,7 @@ uv run pytest
 Run with branch coverage (also used by CI):
 
 ```bash
-uv run pytest --cov=common_geometry --cov-report=term-missing
+uv run pytest --cov=common_models --cov-report=term-missing
 ```
 
 Coverage runs enforce a 95% combined statement and branch threshold. Plain pytest runs

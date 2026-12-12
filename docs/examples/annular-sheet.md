@@ -8,9 +8,9 @@ creates a washer while retaining correspondence to both source boundaries.
 
 from math import pi
 
-from common_geometry import Circle, Extrude, Sheet
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Circle, Extrude, Sheet
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 outer = Circle(radius=10, units=u.mm, id="washer.outer")
 inner = Circle(radius=4, units=u.mm, id="washer.inner")

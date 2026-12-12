@@ -6,9 +6,9 @@ from typing import TYPE_CHECKING, Literal, cast
 
 import pytest
 
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.materials import (
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
+from common_models.materials import (
     Composition,
     CompositionAmount,
     CompositionComponent,
@@ -22,7 +22,7 @@ from common_geometry.materials import (
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from common_geometry.parameters.units import Quantity
+    from common_models.parameters.units import Quantity
 
 
 @pytest.mark.parametrize(

@@ -3,8 +3,8 @@
 import json
 from dataclasses import replace
 
-from common_geometry import units as u
-from common_geometry.materials import (
+from common_models import units as u
+from common_models.materials import (
     Composition,
     CompositionAmount,
     MaterialDefinition,

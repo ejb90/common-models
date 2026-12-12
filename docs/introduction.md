@@ -1,6 +1,6 @@
 # Introduction
 
-`common-geometry` is a scriptable geometry layer built on and extending build123d. It aims
+`common-models` is a scriptable geometry layer built on and extending build123d. It aims
 to make geometry definitions portable, unit-aware, semantically meaningful, and reproducible
 without reimplementing the CAD engine underneath them.
 
@@ -23,7 +23,7 @@ by a transient native CAD shape:
 - reproducibility manifests and backend provenance; and
 - mappings from geometry semantics into mesh regions and boundary groups.
 
-`common-geometry` adds those concerns around build123d.
+`common-models` adds those concerns around build123d.
 
 ## How the layers fit together
 
@@ -31,7 +31,7 @@ by a transient native CAD shape:
 Python authoring code
         │
         ▼
-common-geometry
+common-models
   typed constructors, units, recipe graph, metadata,
   definitions, occurrences, selections and persistence
         │
@@ -51,7 +51,7 @@ identity and topology enumeration are not treated as persistent semantic identif
 
 ## Responsibility split
 
-| build123d provides | common-geometry adds |
+| build123d provides | common-models adds |
 | --- | --- |
 | Exact CAD primitives and operations | Portable, versioned construction recipes |
 | OpenCASCADE BRep evaluation | Pint quantities and dimensional validation |
@@ -64,7 +64,7 @@ identity and topology enumeration are not treated as persistent semantic identif
 
 ## What it is not
 
-`common-geometry` is not another solid modeller, a replacement for OpenCASCADE, or a promise
+`common-models` is not another solid modeller, a replacement for OpenCASCADE, or a promise
 of universal backend equivalence. It does not infer arbitrary regions from line networks or
 silently approximate unsupported operations. Backend capability gaps and ambiguous topology
 mappings must remain visible.

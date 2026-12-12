@@ -2,10 +2,10 @@
 
 import pytest
 
-from common_geometry import Assembly, Box
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.model import Instance
+from common_models import Assembly, Box
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
+from common_models.model import Instance
 
 _SKID_A_PUMP_X_MM = 105
 _SKID_B_PUMP_X_MM = 205

@@ -5,8 +5,8 @@ This example repeats one definition and then repeats the resulting assembly.
 ```python
 """Demonstrate repeated definitions and nested assembly occurrences."""
 
-from common_geometry import Assembly, Sphere
-from common_geometry import units as u
+from common_models import Assembly, Sphere
+from common_models import units as u
 
 ball = Sphere(radius=10 * u.mm, id="ball")
 ball2 = ball.instance(id="ball2", position=(30 * u.mm, 0, 0))

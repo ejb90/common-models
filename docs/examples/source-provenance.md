@@ -7,8 +7,8 @@ handles are not.
 ```python
 """Attach structured source and revision provenance to a geometry recipe."""
 
-from common_geometry import Box, Cylinder, Difference, Translate
-from common_geometry import units as u
+from common_models import Box, Cylinder, Difference, Translate
+from common_models import units as u
 
 source = {
     "uri": "urn:example:drawing:BRACKET-042",

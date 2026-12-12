@@ -16,7 +16,7 @@ curve inputs.
 ```python
 from pydantic import ValidationError
 
-from common_geometry.model import Definition
+from common_models.model import Definition
 
 try:
     Definition(id="edge", operation="line", schema_version=0)

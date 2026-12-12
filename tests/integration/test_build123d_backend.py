@@ -4,7 +4,7 @@ from math import pi
 
 import pytest
 
-from common_geometry import (
+from common_models import (
     Assembly,
     Box,
     Circle,
@@ -20,10 +20,10 @@ from common_geometry import (
     Translate,
     Union,
 )
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
-from common_geometry.exceptions import UnsupportedCapabilityError
-from common_geometry.model import Definition
+from common_models import units as u
+from common_models.backends import Build123dBackend
+from common_models.exceptions import UnsupportedCapabilityError
+from common_models.model import Definition
 
 pytestmark = pytest.mark.cad
 

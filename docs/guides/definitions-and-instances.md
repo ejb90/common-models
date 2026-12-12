@@ -5,7 +5,7 @@ sibling-local location tag, parent-relative placement, and metadata. Python assi
 creates only an alias; use `.instance()` to create another occurrence.
 
 ```python
-from common_geometry import Assembly, Sphere, units as u
+from common_models import Assembly, Sphere, units as u
 
 ball = Sphere(radius=10 * u.mm, id="ball")
 ball2 = ball.instance(id="ball2-record", tag="ball-2", position=(30 * u.mm, 0, 0))

@@ -6,9 +6,9 @@ from math import pi
 
 import pytest
 
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
-from common_geometry.parameters.units import as_angle, as_factor, as_length, as_point
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
+from common_models.parameters.units import as_angle, as_factor, as_length, as_point
 
 
 @pytest.mark.parametrize("value", [0, 0.0, -0.0])

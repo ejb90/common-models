@@ -8,10 +8,10 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from common_geometry.coordinates import CoordinateChart, Frame
-from common_geometry.meshing import MeshArtifact, MeshSpecification
-from common_geometry.persistence import Manifest
-from common_geometry.topology import Cardinality, SemanticSelection
+from common_models.coordinates import CoordinateChart, Frame
+from common_models.meshing import MeshArtifact, MeshSpecification
+from common_models.persistence import Manifest
+from common_models.topology import Cardinality, SemanticSelection
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -1,7 +1,7 @@
 """Import parts and place two occurrences of one ball on a shared base."""
 
-from common_geometry import Assembly
-from common_geometry import units as u
+from common_models import Assembly
+from common_models import units as u
 from examples.multi_file_assembly.parts import ball, base
 
 ball_pair = Assembly(

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from common_geometry import (
+from common_models import (
     Box,
     Circle,
     Cone,
@@ -29,13 +29,13 @@ from common_geometry import (
     Translate,
     Union,
 )
-from common_geometry import units as u
-from common_geometry.exceptions import InvalidGeometryError
+from common_models import units as u
+from common_models.exceptions import InvalidGeometryError
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from common_geometry.model import Definition
+    from common_models.model import Definition
 
 _MINIMUM_BOOLEAN_INPUTS = 2
 

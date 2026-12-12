@@ -1,6 +1,10 @@
-# common-geometry documentation
+# common-models documentation
 
-`common-geometry` is a unit-aware, reproducible geometry layer built on build123d and
+Part of the Common Tools suite, alongside `common-analysis` and `common-qa`.
+The projects are independent; a direct analysis-to-QA integration is not yet
+provided.
+
+`common-models` is a unit-aware, reproducible geometry layer built on build123d and
 OpenCASCADE. It preserves a portable construction recipe and semantic model around exact CAD
 evaluation.
 

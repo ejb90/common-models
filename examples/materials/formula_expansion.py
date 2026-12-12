@@ -3,7 +3,7 @@
 import json
 from dataclasses import replace
 
-from common_geometry.materials import (
+from common_models.materials import (
     Composition,
     CompositionComponent,
     MaterialDefinition,

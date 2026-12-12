@@ -1,10 +1,10 @@
 """Handle authoring validation and unsupported backend capabilities."""
 
-from common_geometry import Box, Difference
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
-from common_geometry.exceptions import InvalidGeometryError, UnsupportedCapabilityError
-from common_geometry.model import Definition
+from common_models import Box, Difference
+from common_models import units as u
+from common_models.backends import Build123dBackend
+from common_models.exceptions import InvalidGeometryError, UnsupportedCapabilityError
+from common_models.model import Definition
 
 try:
     Box(length=-1, width=2, height=3, units=u.mm, id="invalid")

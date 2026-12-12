@@ -6,9 +6,9 @@ to compare.
 ```python
 """Compare union, difference, and intersection operations."""
 
-from common_geometry import Box, Difference, Intersection, Translate, Union
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Box, Difference, Intersection, Translate, Union
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 left = Box(length=10, width=10, height=10, units=u.mm, id="left")
 right_source = Box(length=10, width=10, height=10, units=u.mm, id="right.source")

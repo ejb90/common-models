@@ -1,8 +1,8 @@
 """Extrude circular, rectangular, and polygonal profiles."""
 
-from common_geometry import Circle, Extrude, Polygon, Rectangle
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Circle, Extrude, Polygon, Rectangle
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 profiles = (
     Circle(radius=5, units=u.mm, id="circle"),

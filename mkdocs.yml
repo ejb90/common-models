@@ -1,4 +1,4 @@
-site_name: common-geometry
+site_name: common-models
 site_description: Backend-independent, unit-aware geometry recipes
 strict: true
 

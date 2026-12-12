@@ -2,9 +2,9 @@
 
 from math import pi
 
-from common_geometry import Cylinder, Section, Translate
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
+from common_models import Cylinder, Section, Translate
+from common_models import units as u
+from common_models.backends import Build123dBackend
 
 cylinder = Cylinder(radius=6, height=20, units=u.mm, id="cylinder")
 moved = Translate(cylinder, (0, 0, 10), units=u.mm, id="cylinder.positioned")

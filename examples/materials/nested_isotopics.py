@@ -2,7 +2,7 @@
 
 import json
 
-from common_geometry.materials import Composition, CompositionComponent, MaterialDefinition
+from common_models.materials import Composition, CompositionComponent, MaterialDefinition
 
 boron_isotopics = Composition(
     basis="atom",

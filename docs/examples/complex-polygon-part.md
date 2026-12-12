@@ -17,7 +17,7 @@ polygon:
 ```python
 """Create a rotated polygonal plate with a raised boss and through-holes."""
 
-from common_geometry import (
+from common_models import (
     Assembly,
     Cylinder,
     Difference,
@@ -27,9 +27,9 @@ from common_geometry import (
     Translate,
     Union,
 )
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
-from common_geometry.materials import MaterialDefinition
+from common_models import units as u
+from common_models.backends import Build123dBackend
+from common_models.materials import MaterialDefinition
 
 titanium = MaterialDefinition(
     id="material:titanium-ti6al4v",

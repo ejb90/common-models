@@ -6,8 +6,8 @@ conversion at inspection time.
 ```python
 """Demonstrate explicit quantities and constructor unit contexts."""
 
-from common_geometry import Line, Sphere
-from common_geometry import units as u
+from common_models import Line, Sphere
+from common_models import units as u
 
 metric = Line((0, 0), (10, 0), units=u.cm, id="metric")
 mixed = Line((0, 0), (2 * u.inch, 30 * u.mm), id="mixed")

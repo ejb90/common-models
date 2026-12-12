@@ -3,12 +3,12 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "common-geometry"
+name = "common-models"
 version = "0.1.0"
 description = "Backend-independent, unit-aware geometry recipes"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
-authors = [{ name = "common-geometry contributors" }]
+authors = [{ name = "common-models contributors" }]
 dependencies = [
     "build123d>=0.13,<0.14",
     "periodictable>=2,<3",
@@ -37,10 +37,10 @@ dev = [
 ]
 
 [project.scripts]
-common-geometry = "common_geometry.cli:main"
+common-models = "common_models.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/common_geometry"]
+packages = ["src/common_models"]
 
 [tool.hatch.build.targets.sdist]
 include = ["docs", "examples", "mkdocs.yml", "src", "tests", "README.md"]
@@ -90,7 +90,7 @@ preview = true
 
 [tool.ruff.lint.per-file-ignores]
 "examples/*.py" = ["print"] # Examples may print their result.
-"src/common_geometry/api/*.py" = [
+"src/common_models/api/*.py" = [
     "builtin-argument-shadowing", # The specified public API requires `id=`.
     # CAD constructors expose descriptive keyword parameters rather than option records.
     "too-many-arguments",
@@ -98,16 +98,16 @@ preview = true
     "docstring-extraneous-exception",
     "invalid-function-name", # Public geometry constructors use nouns.
 ]
-"src/common_geometry/backends/build123d.py" = [
+"src/common_models/backends/build123d.py" = [
     # One explicit dispatch function keeps the supported-operation table auditable.
     "complex-structure",
     "too-many-branches",
     "too-many-return-statements",
 ]
-"src/common_geometry/materials/chemistry.py" = [
+"src/common_models/materials/chemistry.py" = [
     "docstring-extraneous-exception", # Public helpers document delegated expansion errors.
 ]
-"src/common_geometry/model/records.py" = [
+"src/common_models/model/records.py" = [
     "builtin-argument-shadowing", # The specified public API requires `id=`.
     # Pydantic resolves these annotations when rebuilding recursive models.
     "typing-only-standard-library-import",
@@ -120,7 +120,7 @@ convention = "google"
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["common_geometry"]
+packages = ["common_models"]
 extra_checks = true
 strict_equality = true
 warn_unreachable = true

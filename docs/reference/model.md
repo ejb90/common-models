@@ -1,3 +1,3 @@
 # Model records
 
-::: common_geometry.model.records
+::: common_models.model.records

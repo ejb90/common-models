@@ -2,8 +2,8 @@
 
 import json
 
-from common_geometry import units as u
-from common_geometry.materials import MaterialDefinition, MechanicalProperties
+from common_models import units as u
+from common_models.materials import MaterialDefinition, MechanicalProperties
 
 material = MaterialDefinition(
     id="material:mechanical-example",

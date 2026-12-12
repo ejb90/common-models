@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from common_geometry import (
+from common_models import (
     Box,
     Circle,
     Cone,
@@ -28,16 +28,16 @@ from common_geometry import (
     Translate,
     Union,
 )
-from common_geometry import units as u
-from common_geometry.backends import Build123dBackend
-from common_geometry.backends.build123d import evaluate
-from common_geometry.exceptions import BackendEvaluationError, InvalidGeometryError
-from common_geometry.model import Definition
+from common_models import units as u
+from common_models.backends import Build123dBackend
+from common_models.backends.build123d import evaluate
+from common_models.exceptions import BackendEvaluationError, InvalidGeometryError
+from common_models.model import Definition
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from common_geometry.parameters.units import Unit
+    from common_models.parameters.units import Unit
 
 pytestmark = pytest.mark.cad
 
@@ -166,7 +166,7 @@ def test_native_failures_are_wrapped(monkeypatch: pytest.MonkeyPatch) -> None:
         message = "simulated kernel failure"
         raise RuntimeError(message)
 
-    monkeypatch.setattr("common_geometry.backends.build123d.bd.Box", fail)
+    monkeypatch.setattr("common_models.backends.build123d.bd.Box", fail)
     with pytest.raises(BackendEvaluationError, match=r"broken.*simulated kernel failure") as error:
         Build123dBackend().evaluate(Box(length=1, width=1, height=1, units=u.mm, id="broken"))
     assert isinstance(error.value.__cause__, RuntimeError)
