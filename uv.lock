@@ -367,15 +367,19 @@ name = "common-models"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "build123d" },
-    { name = "periodictable" },
     { name = "pint", version = "0.25.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "pint", version = "0.26.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pydantic" },
-    { name = "pyparsing" },
 ]
 
 [package.optional-dependencies]
+cad = [
+    { name = "build123d" },
+]
+chemistry = [
+    { name = "periodictable" },
+    { name = "pyparsing" },
+]
 dev = [
     { name = "mypy" },
     { name = "pytest" },
@@ -403,7 +407,7 @@ vscode = [
 
 [package.metadata]
 requires-dist = [
-    { name = "build123d", specifier = ">=0.13,<0.14" },
+    { name = "build123d", marker = "extra == 'cad'", specifier = ">=0.13,<0.14" },
     { name = "gmsh", marker = "extra == 'mesh'", specifier = ">=4.13,<5" },
     { name = "meshio", marker = "extra == 'mesh'", specifier = ">=5.3,<6" },
     { name = "mkdocs", marker = "extra == 'docs'", specifier = ">=1.6,<2" },
@@ -412,18 +416,18 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13" },
     { name = "ocp-viewer", marker = "extra == 'view'", specifier = ">=1.4,<2" },
     { name = "ocp-vscode", marker = "extra == 'vscode'", specifier = ">=4.4,<5" },
-    { name = "periodictable", specifier = ">=2,<3" },
+    { name = "periodictable", marker = "extra == 'chemistry'", specifier = ">=2,<3" },
     { name = "pint", specifier = ">=0.24,<1" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "pymdown-extensions", marker = "extra == 'docs'", specifier = ">=12.3,<13" },
-    { name = "pyparsing", specifier = ">=3,<4" },
+    { name = "pyparsing", marker = "extra == 'chemistry'", specifier = ">=3,<4" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8" },
     { name = "ruff", marker = "extra == 'docs'", specifier = ">=0.8" },
     { name = "ty", marker = "extra == 'dev'", specifier = ">=1.1,<2" },
 ]
-provides-extras = ["mesh", "view", "vscode", "docs", "dev"]
+provides-extras = ["cad", "chemistry", "mesh", "view", "vscode", "docs", "dev"]
 
 [[package]]
 name = "coverage"

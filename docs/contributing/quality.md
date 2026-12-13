@@ -35,7 +35,7 @@ pages, also inspect the built HTML to verify the expected tab labels and code pa
 unrelated workflows on separate pages rather than placing them in one large tab group.
 
 ```bash
-uv sync --extra dev --extra docs
+uv sync --extra dev --extra docs --extra cad --extra chemistry
 uv run ruff format --check .
 uv run ruff check .
 uv run mypy src

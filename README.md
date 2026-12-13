@@ -17,7 +17,7 @@ It is the project skeleton described by
 [`geometry-package-implementation-brief.md`](geometry-package-implementation-brief.md).
 
 The package intentionally keeps native build123d/OpenCASCADE and Gmsh objects out of the
-portable model. build123d is the required initial CAD engine; meshing and visualization are
+portable model. build123d is an optional CAD engine; meshing and visualization are
 separate integrations. The package provides immutable recipe records, Pint-based
 dimensional validation, typed facade constructors, occurrence records, adapter protocols,
 and a concrete evaluator for the principal build123d primitives and operations.
@@ -47,7 +47,7 @@ more detail.
 ## Quick start
 
 ```bash
-uv sync --extra dev --extra docs
+uv sync --extra dev --extra docs --extra cad --extra chemistry
 uv run pytest
 uv run ruff format --check .
 uv run ruff check .
@@ -129,14 +129,14 @@ checkout without relying on a previously prepared virtual environment.
 
 ## Optional integrations
 
-The default install includes build123d and its OpenCASCADE bindings. Add an
+The core install supports portable recipes without a CAD kernel. Install `common-models[cad]` for build123d evaluation and `common-models[chemistry]` for chemical expansion. Add an
 editor-independent browser viewer with:
 
 ```bash
-uv sync --extra view
+uv sync --extra cad --extra view
 uv run ocp-viewer
 ```
 
-For VS Code integration, use `uv sync --extra vscode` and separately install the **OCP CAD
+For VS Code integration, use `uv sync --extra cad --extra vscode` and separately install the **OCP CAD
 Viewer** extension from the VS Code Marketplace. The Python extra cannot install an editor
 extension. Gmsh and mesh exchange support use `uv sync --extra mesh`.

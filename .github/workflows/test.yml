@@ -25,25 +25,25 @@ jobs:
           python-version: "3.11"
 
       - name: Install development and documentation dependencies
-        run: uv sync --locked --extra dev --extra docs
+        run: uv sync --locked --extra dev --extra docs --extra cad --extra chemistry
 
       - name: Check formatting with Ruff
-        run: uv run ruff format --check .
+        run: uv run --extra cad --extra chemistry ruff format --check .
 
       - name: Lint with Ruff
-        run: uv run ruff check .
+        run: uv run --extra cad --extra chemistry ruff check .
 
       - name: Type-check with mypy
-        run: uv run mypy src/common_models
+        run: uv run --extra cad --extra chemistry mypy src/common_models
 
       - name: Type-check with ty
-        run: uv run ty check --error-on-warning src
+        run: uv run --extra cad --extra chemistry ty check --error-on-warning src
 
       - name: Run docstring examples
-        run: uv run pytest --doctest-modules src/common_models -q
+        run: uv run --extra cad --extra chemistry pytest --doctest-modules src/common_models -q
 
       - name: Build documentation strictly
-        run: uv run mkdocs build --strict
+        run: uv run --extra cad --extra chemistry --extra docs mkdocs build --strict
 
   test:
     runs-on: ubuntu-latest
@@ -64,14 +64,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install test dependencies
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --python ${{ matrix.python-version }} --extra dev --extra cad --extra chemistry
 
       - name: Run the multi-file assembly example
-        run: uv run python -m examples.multi_file_assembly
+        run: uv run --extra cad --extra chemistry --python ${{ matrix.python-version }} python -m examples.multi_file_assembly
 
       - name: Test with pytest
         run: >-
-          uv run pytest
+          uv run --extra cad --extra chemistry --python ${{ matrix.python-version }} pytest
           --cov=common_models
           --cov-report=xml
           --junitxml=junit.xml
@@ -132,14 +132,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install project dependencies
-        run: uv sync --locked
+        run: uv sync --locked --python ${{ matrix.python-version }}
 
       - name: Build package
-        run: uv build
+        run: uv build --python ${{ matrix.python-version }}
 
       - name: Smoke-test installed wheel
         run: |
-          uv venv /tmp/common-models-wheel
+          uv venv --python ${{ matrix.python-version }} /tmp/common-models-wheel
           uv pip install --python /tmp/common-models-wheel/bin/python dist/*.whl
           cd /tmp
           /tmp/common-models-wheel/bin/python -c "from common_models import Box, units; assert Box(length=1, width=2, height=3, units=units.mm, id='box')"
@@ -168,10 +168,10 @@ jobs:
           python-version: "3.14"
 
       - name: Install test dependencies
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --python 3.14 --extra dev --extra cad --extra chemistry
 
       - name: Test the real build123d/OpenCASCADE backend
-        run: uv run pytest tests/integration -m cad -q
+        run: uv run --extra cad --extra chemistry --python 3.14 pytest tests/integration -m cad -q
 
 # Package release automation is intentionally disabled while the project is pre-release.
 # The corresponding module-manager jobs are not active here:

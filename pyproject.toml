@@ -11,14 +11,13 @@ readme = "README.md"
 requires-python = ">=3.11,<3.15"
 authors = [{ name = "common-models contributors" }]
 dependencies = [
-    "build123d>=0.13,<0.14",
-    "periodictable>=2,<3",
     "pint>=0.24,<1",
     "pydantic>=2.12,<3",
-    "pyparsing>=3,<4",
 ]
 
 [project.optional-dependencies]
+cad = ["build123d>=0.13,<0.14"]
+chemistry = ["periodictable>=2,<3", "pyparsing>=3,<4"]
 mesh = ["gmsh>=4.13,<5", "meshio>=5.3,<6"]
 view = ["ocp-viewer>=1.4,<2"]
 vscode = ["ocp-vscode>=4.4,<5"]

@@ -11,7 +11,7 @@ optional `ocp_vscode` Python package sends evaluated OpenCASCADE objects to it.
 3. From the repository root, prepare the project environment:
 
     ```bash
-    uv sync --extra vscode
+    uv sync --extra cad --extra vscode
     ```
 
 4. Open the Command Palette and run **Python: Select Interpreter**. Select the interpreter
@@ -75,7 +75,7 @@ reload the VS Code window.
 
 ### `ocp_vscode` cannot be imported
 
-Run `uv sync --extra vscode` from the repository root. Also confirm that VS Code has
+Run `uv sync --extra cad --extra vscode` from the repository root. Also confirm that VS Code has
 selected this repository's `.venv` interpreter rather than a global Python installation.
 
 ### The example says that the viewer is not listening

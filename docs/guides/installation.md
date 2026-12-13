@@ -2,12 +2,13 @@
 
 ## Core package and CAD engine
 
-The default installation includes build123d and its OpenCASCADE Python bindings because
-build123d is the initial evaluation backend:
+The core installation provides portable recipes without a CAD kernel:
 
 ```bash
 uv sync
 ```
+
+Install `common-models[cad]` (or run `uv sync --extra cad`) to evaluate recipes with build123d and its OpenCASCADE bindings. Install `common-models[chemistry]` (or run `uv sync --extra chemistry`) to expand chemical compositions.
 
 The portable recipe model never stores native handles, but a normal installation can still
 evaluate recipes without requiring another package-selection step.
@@ -17,7 +18,7 @@ evaluate recipes without requiring another package-selection step.
 The editor-independent viewer is an optional integration:
 
 ```bash
-uv sync --extra view
+uv sync --extra cad --extra view
 uv run ocp-viewer
 ```
 
@@ -31,7 +32,7 @@ The VS Code integration has two parts:
 2. Install its Python transport in this environment:
 
 ```bash
-uv sync --extra vscode
+uv sync --extra cad --extra vscode
 ```
 
 The `vscode` extra cannot install the editor extension itself. It only provides the

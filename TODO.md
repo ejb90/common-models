@@ -109,3 +109,7 @@ without requiring this package to run a mesher.
 - [ ] Add sweep and loft with explicit profile compatibility checks.
 - [ ] Extend occurrence transforms beyond translation with documented composition order
   and tests for nested rotations and placements.
+
+## Repository and CLI standardisation
+
+- [ ] Replace the staged argparse CLI with a Rich Click interface consistent with common-analysis and common-qa. Implement or clearly identify the currently unavailable validate, inspect, build, and export workflows; align documentation, optional dependencies, and CI.
