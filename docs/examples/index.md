@@ -4,6 +4,8 @@ Examples live under `examples/` as standalone Python programs or importable pack
 Geometry evaluation requires only the core installation; the VS Code viewer example needs
 the optional `vscode` extra.
 
+The [cookbook](cookbook.md) covers drawing units, volume checks and invalid dimensions.
+
 ## Start with a complete model
 
 - [Evaluated build123d bracket](build123d-bracket.md) combines primitives, placements, holes,

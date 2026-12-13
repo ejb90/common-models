@@ -53,6 +53,7 @@ nav:
       - Data validation: guides/validation.md
   - Examples:
       - examples/index.md
+      - Cookbook: examples/cookbook.md
       - Getting started:
           - Evaluated build123d bracket: examples/build123d-bracket.md
           - Visualise in VS Code: examples/visualize-vscode.md

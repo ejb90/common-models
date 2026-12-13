@@ -26,6 +26,11 @@ without requiring this package to run a mesher.
   containment, and mutual intersection. Reject a hole larger than its outer boundary even
   when the kernel constructs a valid face. Define touching and nested-hole behavior.
 
+- [ ] Align public errors with common-analysis conventions. Audit the existing
+  `GeometryError` subclasses across authoring, unit conversion, backend evaluation
+  and export. Preserve underlying causes and useful built-in catches, include the
+  part ID and operation, and test and document the exception callers should catch.
+
 ## Priority 2 — Stable geometry and semantic contracts
 
 - [ ] Define the geometry handoff contract for external tools: coordinate units, root shape,
