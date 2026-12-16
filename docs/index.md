@@ -1,8 +1,6 @@
-# common-models documentation
+# common-models
 
-Part of the Common Tools suite, alongside `common-analysis` and `common-qa`.
-The projects are independent; a direct analysis-to-QA integration is not yet
-provided.
+Part of the Common Tools suite. [common-tools](https://ejb90.github.io/common-tools/) · [common-analysis](https://ejb90.github.io/common-analysis/) · [common-models](https://ejb90.github.io/common-models/) · [common-qa](https://ejb90.github.io/common-qa/) · [common-workflows](https://ejb90.github.io/common-workflows/)
 
 `common-models` is a unit-aware, reproducible geometry layer built on build123d and
 OpenCASCADE. It preserves a portable construction recipe and semantic model around exact CAD

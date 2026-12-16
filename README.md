@@ -1,60 +1,26 @@
+<p align="center">
+  <img src="docs/assets/logo.svg" width="72" height="72" alt="common-models logo">
+</p>
+
 # common-models
 
-Part of the Common Tools suite: `common-models` describes geometry and
-materials, `common-analysis` reads and analyses simulation results, and
-`common-qa` tracks and compares runs. These projects are independent; a
-direct analysis-to-QA integration is not yet provided.
+[![Checks](https://github.com/ejb90/common-models/actions/workflows/test.yml/badge.svg)](https://github.com/ejb90/common-models/actions/workflows/test.yml)
+[![Documentation](https://github.com/ejb90/common-models/actions/workflows/pages.yml/badge.svg)](https://ejb90.github.io/common-models/)
+[![License](https://img.shields.io/github/license/ejb90/common-models)](LICENSE.md)
 
-`common-models` is a unit-aware, reproducible geometry layer built on and extending
-[build123d](https://build123d.readthedocs.io/). build123d supplies exact CAD construction
-and OpenCASCADE evaluation; `common-models` adds a portable recipe graph, physical units,
-stable definition and occurrence identities, structured metadata, reusable assemblies,
-topology semantics, persistence, and meshing integration.
+common-models provides unit-aware geometry recipes, materials and assemblies. Its optional build123d backend evaluates supported operations using OpenCASCADE.
 
-**[Read the documentation](https://ejb90.github.io/common-models/)**
-
-It is the project skeleton described by
-[`geometry-package-implementation-brief.md`](geometry-package-implementation-brief.md).
-
-The package intentionally keeps native build123d/OpenCASCADE and Gmsh objects out of the
-portable model. build123d is an optional CAD engine; meshing and visualization are
-separate integrations. The package provides immutable recipe records, Pint-based
-dimensional validation, typed facade constructors, occurrence records, adapter protocols,
-and a concrete evaluator for the principal build123d primitives and operations.
-
-## Built on build123d
-
-This package does not replace build123d or implement another CAD kernel. Its public
-constructors create backend-neutral definitions that can be inspected, validated, saved,
-and eventually evaluated by a build123d adapter:
-
-```text
-common-models authoring API and portable model
-                    ↓
-          build123d adapter and operations
-                    ↓
-          OpenCASCADE exact geometry kernel
-```
-
-The separation allows authored units, semantic IDs, assembly references, provenance, and
-boundary meaning to survive independently of transient OpenCASCADE handles. The current
-vertical slice evaluates profiles, solid primitives, transforms, Booleans, extrusion,
-revolution, sections, and assemblies at a fixed millimetre native scale.
-
-See the [documentation introduction](docs/introduction.md) for the intended relationship in
-more detail.
+Part of the [Common Tools suite](https://ejb90.github.io/common-tools/).
 
 ## Quick start
 
-```bash
-uv sync --extra dev --extra docs --extra cad --extra chemistry
-uv run pytest
-uv run ruff format --check .
-uv run ruff check .
-uv run mypy src
-uv run ty check --error-on-warning
-uv run --extra docs mkdocs build --strict
+From a checkout with [uv](https://docs.astral.sh/uv/) and Python 3.11–3.14 (below 3.15), install the CAD extra.
+
+```sh
+uv sync --locked --extra cad
 ```
+
+Save this as `example.py` and run `uv run --locked --extra cad python example.py`.
 
 ```python
 from common_models import Box, Cylinder, Difference, Translate, units as u
@@ -65,78 +31,28 @@ hole = Cylinder(radius=4, height=12, units=u.mm, id="hole")
 left = Translate(hole, (-12, 0, 0), units=u.mm, id="left-hole")
 right = Translate(hole, (12, 0, 0), units=u.mm, id="right-hole")
 bracket = Difference(body, left, right, id="bracket")
-
-result = Build123dBackend().evaluate(bracket)
-print(result.native.volume)
+print(Build123dBackend().evaluate(bracket).native.volume)
 ```
 
-## Example gallery
+## Documentation
 
-The documentation includes executable examples for:
+[Read the documentation](https://ejb90.github.io/common-models/)
 
-- the complete primitive catalogue;
-- transformations and Boolean operations;
-- circular, rectangular, and polygonal extrusions;
-- revolution and planar sectioning;
-- sheets with holes;
-- reusable and nested assemblies;
-- mixed-unit evaluation; and
-- validation and unsupported-capability errors;
-- unit-aware material definitions and assignments;
-- drawing, revision, and feature provenance; and
-- solver, mesh, manufacturing, and occurrence metadata.
+[Introduction](https://ejb90.github.io/common-models/introduction/) · [Examples](https://ejb90.github.io/common-models/examples/) · [API](https://ejb90.github.io/common-models/reference/)
 
-Start with the [examples index](docs/examples/index.md), or run a script directly:
+## Development
 
-```bash
-uv run python examples/primitive_catalogue.py
-uv run python examples/annular_sheet.py
-uv run python examples/revolved_profile.py
+Run the documentation build and checks from the repository root.
+
+```sh
+uv run --locked --extra docs --extra cad --extra chemistry mkdocs build --strict
+uv run --locked --extra dev --extra cad --extra chemistry pytest
 ```
 
-To display an evaluated model in the VS Code **OCP CAD Viewer**, install the editor extension
-and run the visualisation example with its optional Python integration:
+## Contributing
 
-```bash
-uv run --extra vscode examples/visualise_vscode.py
-```
+See the [contributing guide](https://github.com/ejb90/common-tools/blob/main/CONTRIBUTING.md).
 
-See [Set up VS Code for visualisation](docs/guides/vscode-visualisation.md) for interpreter
-selection, viewer startup, and troubleshooting.
+## Licence
 
-## Layout
-
-- `api`: public typed constructors and operations
-- `model`: immutable definitions, occurrences, assemblies, and transforms
-- `parameters`: the shared unit registry and dimensional validation
-- `coordinates`, `metadata`, `materials`, `topology`: semantic model boundaries
-- `backends`, `meshing`, `visualization`: optional integration protocols
-- `persistence`: versioned manifests, migrations, and hashing
-- `cli`: validation, inspection, build, and export entry points
-
-See [`docs/architecture/overview.md`](docs/architecture/overview.md) for the dependency
-direction and staged implementation plan.
-
-The documentation site uses MkDocs and generates API pages directly from the extensive
-public docstrings. Preview it from the repository root:
-
-```bash
-uv run --extra docs mkdocs serve
-```
-
-Then open <http://127.0.0.1:8000/>. Passing `--extra docs` makes the command work in a fresh
-checkout without relying on a previously prepared virtual environment.
-
-## Optional integrations
-
-The core install supports portable recipes without a CAD kernel. Install `common-models[cad]` for build123d evaluation and `common-models[chemistry]` for chemical expansion. Add an
-editor-independent browser viewer with:
-
-```bash
-uv sync --extra cad --extra view
-uv run ocp-viewer
-```
-
-For VS Code integration, use `uv sync --extra cad --extra vscode` and separately install the **OCP CAD
-Viewer** extension from the VS Code Marketplace. The Python extra cannot install an editor
-extension. Gmsh and mesh exchange support use `uv sync --extra mesh`.
+[MIT licence](LICENSE.md).
