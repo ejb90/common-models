@@ -1,9 +1,13 @@
+repo_name: ejb90/common-models
+site_url: https://ejb90.github.io/common-models/
 site_name: common-models
 site_description: Backend-independent, unit-aware geometry recipes
 strict: true
 
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   language: en
   font:
     text: Inter
@@ -96,6 +100,7 @@ nav:
       - Built-object manifests: reference/reporting.md
       - Adapter protocols: reference/adapters.md
   - Contributing:
+      - Suite guidelines: https://ejb90.github.io/common-tools/contributing/
       - contributing/index.md
       - Adding CAD and meshing backends: contributing/backends.md
       - Quality gates: contributing/quality.md
