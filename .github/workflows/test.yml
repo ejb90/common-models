@@ -111,6 +111,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.3
         with:
           python-version: "3.15"
+          enable-cache: false
 
       - name: Check Python 3.15 syntax without CAD dependencies
         run: python -m compileall -q src examples tests
